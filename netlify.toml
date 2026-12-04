@@ -1,0 +1,10 @@
+# Plain static site: hand-written HTML + images in Renad/, no framework,
+# no package.json, no dependencies, and no Node version needed.
+#
+# The page is named "For Renad - Our Love Story.html" rather than index.html,
+# so the site root would 404. The build step copies the site into dist/ and
+# adds an index.html copy of the page, so it's served at "/" with its relative
+# image paths intact. The source files in Renad/ are not modified.
+[build]
+  command = "rm -rf dist && mkdir -p dist && cp -R Renad/. dist/ && cp 'Renad/For Renad - Our Love Story.html' dist/index.html"
+  publish = "dist"
